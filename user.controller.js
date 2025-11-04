@@ -1,0 +1,79 @@
+let userList = [
+    {
+        id: 1,
+        nama: "Ari",
+        username: "Aribaw",
+        password: "12345",
+        role: "admin"
+    },
+    {
+        id: 2,
+        nama: "Raka",
+        username: "King Kratos",
+        password: "12345",
+        role: "user"
+    },
+    {
+        id: 3,
+        nama: "Vino",
+        username: "Upin Dewasa",
+        password: "12345",
+        role: "user"
+    },
+];
+
+function getAllUser(request, response) {
+    return response.json({
+        success: true,
+        message: "All User Have Been Loaded",
+        data: userList
+    })
+}
+
+function getUser(request, response) {
+    let userID = Number(request.params.id)
+    let userData = userList.find(u => u.id === userID);
+
+    return response.json({
+        succes: true,
+        message: "User Has Been Loaded",
+        data: userData
+    })
+}
+
+function addUser(request, response) {
+    let newData = {
+        id: userList.length + 1,
+        nama: request.body.nama,
+        username: request.body.username,
+        password: request.body.password,
+        role: request.body.role,
+    }
+    userList.push(newData)
+
+    return response.json({
+        status: "success",
+        message: "User Has Been Added",
+        data: newData
+    })
+}
+
+function updateUser(request, response) {
+    let userID = Number(request.params.id)
+    let newData = {
+        id: userID,
+        nama: request.body.nama,
+        username: request.body.username,
+        password: request.body.password,
+        role: request.body.role,
+    }
+    Object.assign(userList[userID - 1], newData)
+
+    return response.json({
+        status: "success",
+        message: "User has been updated",
+        data: userList[userID - 1]
+    })
+}
+
+module.exports = { userList, getAllUser, getUser, addUser, updateUser }
